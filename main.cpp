@@ -32,6 +32,20 @@ void parity_count() {
     (void)odds;
 }
 
+void reverse_text() {
+    std::string text = "signal";
+    std::string rev;
+    for (std::size_t i = text.size(); i > 0; --i) rev += text[i - 1];
+    (void)rev;
+}
+
+void factorial_sum() {
+    int acc = 0;
+    int fact = 1;
+    for (int i = 1; i <= 6; ++i) { fact *= i; acc += fact; }
+    (void)acc;
+}
+
 extern "C" int quiet_thorn();
 extern "C" void ivory_hollow();
 extern "C" void swift_fjord();
@@ -42,8 +56,11 @@ int main() {
     geometric_sum();
     cube_value();
     parity_count();
+    reverse_text();
+    factorial_sum();
     ivory_hollow();
     swift_fjord();
     calm_maple();
+    return quiet_thorn();
     return quiet_thorn();
 }
