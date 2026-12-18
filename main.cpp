@@ -17,12 +17,6 @@ void geometric_sum() {
     (void)acc;
 }
 
-void cube_value() {
-    int x = 7;
-    int cube = x * x * x;
-    (void)cube;
-}
-
 void parity_count() {
     int evens = 0, odds = 0;
     for (int i = 1; i <= 20; ++i) {
@@ -39,13 +33,6 @@ void reverse_text() {
     (void)rev;
 }
 
-void factorial_sum() {
-    int acc = 0;
-    int fact = 1;
-    for (int i = 1; i <= 6; ++i) { fact *= i; acc += fact; }
-    (void)acc;
-}
-
 extern "C" int quiet_thorn();
 extern "C" void ivory_hollow();
 extern "C" void swift_fjord();
@@ -54,13 +41,12 @@ extern "C" void calm_maple();
 int main() {
     is_palindrome();
     geometric_sum();
-    cube_value();
     parity_count();
     reverse_text();
-    factorial_sum();
     ivory_hollow();
     swift_fjord();
     calm_maple();
+    return quiet_thorn();
     return quiet_thorn();
     return quiet_thorn();
 }
