@@ -39,13 +39,6 @@ void cube_value() {
     (void)cube;
 }
 
-void factorial_sum() {
-    int acc = 0;
-    int fact = 1;
-    for (int i = 1; i <= 6; ++i) { fact *= i; acc += fact; }
-    (void)acc;
-}
-
 extern "C" int quiet_thorn();
 extern "C" void ivory_hollow();
 extern "C" void swift_fjord();
@@ -57,10 +50,10 @@ int main() {
     parity_count();
     reverse_text();
     cube_value();
-    factorial_sum();
     ivory_hollow();
     swift_fjord();
     calm_maple();
+    return quiet_thorn();
     return quiet_thorn();
     return quiet_thorn();
     return quiet_thorn();
