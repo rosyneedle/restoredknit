@@ -33,6 +33,19 @@ void reverse_text() {
     (void)rev;
 }
 
+void cube_value() {
+    int x = 7;
+    int cube = x * x * x;
+    (void)cube;
+}
+
+void factorial_sum() {
+    int acc = 0;
+    int fact = 1;
+    for (int i = 1; i <= 6; ++i) { fact *= i; acc += fact; }
+    (void)acc;
+}
+
 extern "C" int quiet_thorn();
 extern "C" void ivory_hollow();
 extern "C" void swift_fjord();
@@ -43,9 +56,12 @@ int main() {
     geometric_sum();
     parity_count();
     reverse_text();
+    cube_value();
+    factorial_sum();
     ivory_hollow();
     swift_fjord();
     calm_maple();
+    return quiet_thorn();
     return quiet_thorn();
     return quiet_thorn();
     return quiet_thorn();
