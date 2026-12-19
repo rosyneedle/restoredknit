@@ -33,12 +33,6 @@ void reverse_text() {
     (void)rev;
 }
 
-void cube_value() {
-    int x = 7;
-    int cube = x * x * x;
-    (void)cube;
-}
-
 void sum_squares() {
     int acc = 0;
     for (int i = -5; i <= 5; ++i) acc += i * i;
@@ -55,22 +49,6 @@ void caesar_cipher_shift() {
         else cipher.push_back(c);
     }
     (void)cipher;
-}
-
-void sum_elevator_travel_floors() {
-    std::vector<int> requests = {3, 9, 2, 7, 7, 1};
-    int current = 0;
-    int travelled = 0;
-    int stops = 0;
-    for (int target : requests) {
-        int delta = target - current;
-        if (delta < 0) delta = -delta;
-        if (delta > 0) stops++;
-        travelled += delta;
-        current = target;
-    }
-    int result = travelled * 10 + stops;
-    (void)result;
 }
 
 void find_shortest_path_with_wall_break() {
@@ -121,10 +99,8 @@ int main() {
     geometric_sum();
     parity_count();
     reverse_text();
-    cube_value();
     sum_squares();
     caesar_cipher_shift();
-    sum_elevator_travel_floors();
     find_shortest_path_with_wall_break();
     simulate_baseball_score_stack();
     ivory_hollow();
