@@ -45,6 +45,34 @@ void sum_squares() {
     (void)acc;
 }
 
+void caesar_cipher_shift() {
+    std::string plain = "Attack at dawn!";
+    int shift = 3;
+    std::string cipher;
+    for (char c : plain) {
+        if (c >= 'a' && c <= 'z') cipher.push_back(static_cast<char>('a' + (c - 'a' + shift) % 26));
+        else if (c >= 'A' && c <= 'Z') cipher.push_back(static_cast<char>('A' + (c - 'A' + shift) % 26));
+        else cipher.push_back(c);
+    }
+    (void)cipher;
+}
+
+void sum_elevator_travel_floors() {
+    std::vector<int> requests = {3, 9, 2, 7, 7, 1};
+    int current = 0;
+    int travelled = 0;
+    int stops = 0;
+    for (int target : requests) {
+        int delta = target - current;
+        if (delta < 0) delta = -delta;
+        if (delta > 0) stops++;
+        travelled += delta;
+        current = target;
+    }
+    int result = travelled * 10 + stops;
+    (void)result;
+}
+
 extern "C" int quiet_thorn();
 extern "C" void ivory_hollow();
 extern "C" void swift_fjord();
@@ -57,14 +85,10 @@ int main() {
     reverse_text();
     cube_value();
     sum_squares();
+    caesar_cipher_shift();
+    sum_elevator_travel_floors();
     ivory_hollow();
     swift_fjord();
     calm_maple();
-    return quiet_thorn();
-    return quiet_thorn();
-    return quiet_thorn();
-    return quiet_thorn();
-    return quiet_thorn();
-    return quiet_thorn();
     return quiet_thorn();
 }
