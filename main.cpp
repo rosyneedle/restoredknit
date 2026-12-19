@@ -89,6 +89,41 @@ void simulate_baseball_score_stack() {
     (void)result;
 }
 
+void sum_elevator_travel_floors() {
+    std::vector<int> requests = {3, 9, 2, 7, 7, 1};
+    int current = 0;
+    int travelled = 0;
+    int stops = 0;
+    for (int target : requests) {
+        int delta = target - current;
+        if (delta < 0) delta = -delta;
+        if (delta > 0) stops++;
+        travelled += delta;
+        current = target;
+    }
+    int result = travelled * 10 + stops;
+    (void)result;
+}
+
+void compute_pearson_correlation() {
+    std::vector<double> x = {1, 2, 3, 4, 5, 6, 7};
+    std::vector<double> y = {2.1, 3.9, 6.2, 7.8, 10.1, 12.3, 13.8};
+    double mx = 0.0, my = 0.0;
+    for (std::size_t i = 0; i < x.size(); ++i) { mx += x[i]; my += y[i]; }
+    mx /= static_cast<double>(x.size());
+    my /= static_cast<double>(y.size());
+    double sxy = 0.0, sxx = 0.0, syy = 0.0;
+    for (std::size_t i = 0; i < x.size(); ++i) {
+        sxy += (x[i] - mx) * (y[i] - my);
+        sxx += (x[i] - mx) * (x[i] - mx);
+        syy += (y[i] - my) * (y[i] - my);
+    }
+    double denom = sxx * syy;
+    for (int i = 0; i < 30 && denom > 0.0; ++i) denom = 0.5 * (denom + sxx * syy / denom);
+    double r = denom > 0.0 ? sxy / denom : 0.0;
+    (void)r;
+}
+
 extern "C" int quiet_thorn();
 extern "C" void ivory_hollow();
 extern "C" void swift_fjord();
@@ -103,6 +138,8 @@ int main() {
     caesar_cipher_shift();
     find_shortest_path_with_wall_break();
     simulate_baseball_score_stack();
+    sum_elevator_travel_floors();
+    compute_pearson_correlation();
     ivory_hollow();
     swift_fjord();
     calm_maple();
