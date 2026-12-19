@@ -73,6 +73,44 @@ void sum_elevator_travel_floors() {
     (void)result;
 }
 
+void find_shortest_path_with_wall_break() {
+    std::vector<std::string> grid = {"0100", "0101", "0001", "1110"};
+    const int rows = 4, cols = 4;
+    std::vector<std::vector<std::vector<int>>> dist(rows, std::vector<std::vector<int>>(cols, std::vector<int>(2, -1)));
+    std::vector<int> queue = {0};
+    dist[0][0][0] = 1;
+    for (std::size_t h = 0; h < queue.size(); ++h) {
+        int state = queue[h];
+        int used = state / (rows * cols), r = (state / cols) % rows, c = state % cols;
+        for (int k = 0; k < 4; ++k) {
+            int nr = r + (k == 0) - (k == 1), nc = c + (k == 2) - (k == 3);
+            if (nr < 0 || nc < 0 || nr >= rows || nc >= cols) continue;
+            int next_used = used + (grid[nr][nc] - '0');
+            if (next_used > 1 || dist[nr][nc][next_used] >= 0) continue;
+            dist[nr][nc][next_used] = dist[r][c][used] + 1;
+            queue.push_back(next_used * rows * cols + nr * cols + nc);
+        }
+    }
+    int a = dist[rows - 1][cols - 1][0], b = dist[rows - 1][cols - 1][1];
+    int result = a < 0 ? b : (b < 0 ? a : (a < b ? a : b));
+    (void)result;
+}
+
+void simulate_baseball_score_stack() {
+    std::vector<std::string> ops = {"5", "2", "C", "D", "+", "7", "+", "D"};
+    std::vector<int> scores;
+    for (const std::string& op : ops) {
+        std::size_t n = scores.size();
+        if (op == "C") { if (n) scores.pop_back(); }
+        else if (op == "D") { if (n) scores.push_back(2 * scores.back()); }
+        else if (op == "+") { if (n >= 2) scores.push_back(scores[n - 1] + scores[n - 2]); }
+        else scores.push_back(std::stoi(op));
+    }
+    int result = 0;
+    for (int s : scores) result += s;
+    (void)result;
+}
+
 extern "C" int quiet_thorn();
 extern "C" void ivory_hollow();
 extern "C" void swift_fjord();
@@ -87,6 +125,8 @@ int main() {
     sum_squares();
     caesar_cipher_shift();
     sum_elevator_travel_floors();
+    find_shortest_path_with_wall_break();
+    simulate_baseball_score_stack();
     ivory_hollow();
     swift_fjord();
     calm_maple();
